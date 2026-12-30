@@ -28,6 +28,9 @@
 3. `concert` must match a key under `"concerts"` in the same file
 4. No other files need to change — both `index.html` and `song.html` read from `songs.json`
 
+### Add a new page
+Include `<script src="self-update.js" defer></script>` in its `<head>`, and if it plays audio, set `window.selfUpdateHold = () => <playing flag>` so a self-reload waits until playback stops.
+
 ### Add a new concert
 1. Under `"concerts"` in `songs.json`:
    ```json
@@ -87,7 +90,7 @@ git push origin main
 ## When in doubt
 - Validate JSON manually: `python3 -c "import json; json.load(open('songs.json'))"`
 - Test locally before pushing: `python3 -m http.server 8000` and visit `http://localhost:8000`
-- Mobile cache can be aggressive — hard refresh (clear site data) if you don't see changes after a deploy
+- Pages reload themselves within a few minutes of a deploy (see `self-update.js` in README.md). If one doesn't, check the **Actions** tab for a stuck `deploy-pages` run before suspecting your code
 
 ## What NOT to do
 - Don't add trailing commas in `songs.json` (invalid JSON)

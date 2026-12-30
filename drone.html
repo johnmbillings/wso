@@ -117,6 +117,7 @@
     }
     .drone-status.playing { animation: pulse 3s ease-in-out infinite; }
   </style>
+  <script src="self-update.js" defer></script>
 </head>
 <body>
   <a class="back" href="index.html">← back</a>
@@ -168,6 +169,8 @@
     let isPlaying = false;
     let selectedNote = 0;
     let selectedOctave = 3;
+    // self-update.js: do not reload the page while the drone is sounding
+    window.selfUpdateHold = () => isPlaying;
 
     const notesGrid = document.getElementById('notes');
     const statusEl = document.getElementById('status');

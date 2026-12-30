@@ -1,0 +1,68 @@
+name: deploy-pages
+
+# Explicit GitHub Pages deploy for this static site, borrowed from
+# john.learndoteach.org. It replaces the automatic "pages build and deployment"
+# flow so the deploy can stamp every page with its commit (see self-update.js),
+# and adds a manual re-run button (workflow_dispatch) plus a concurrency policy
+# that cancels a stuck deploy when a newer push comes in.
+#
+# NOTE: for this workflow to take over, the repo's Pages *source* must be set to
+# "GitHub Actions" (Settings → Pages → Build and deployment → Source). While the
+# source is still "Deploy from a branch", GitHub keeps running its own build and
+# this workflow will error at the "deploy" step.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege token: read the repo, mint the Pages OIDC token, write Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. cancel-in-progress kills a stuck/queued deploy when a
+# newer push or a manual re-run comes in, instead of queueing behind it — the
+# fix for the "hangs forever and blocks everything" behavior.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Build and deploy run as separate jobs, as actions/deploy-pages recommends.
+  # The deploy job starts only after the upload job has finished, so the
+  # "github-pages" artifact is registered before deploy-pages looks for it.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      # Stamp every page with this deploy's commit and publish the same stamp in
+      # version.txt. self-update.js compares the two, so a page a browser kept
+      # from its cache knows it is stale the moment it checks, instead of only
+      # noticing the *next* deploy after the one it missed.
+      - name: Stamp build
+        run: |
+          B="${GITHUB_SHA::12}"
+          perl -0pi -e 's/(<head[^>]*>)/$1<meta name="site-build" content="'"$B"'">/' *.html
+          printf '%s\n' "$B" > version.txt
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Plain static site served from the repo root. .nojekyll is already
+          # present so files (incl. leading-underscore names) are served as-is.
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
