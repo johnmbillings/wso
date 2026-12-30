@@ -111,8 +111,15 @@
     let started = false;
     let currentEndTime = null;
     let endCheckInterval = null;
-    // self-update.js: do not reload the page once the concert has started
-    window.selfUpdateHold = () => started;
+    // self-update.js: do not reload the page once the concert has started, or while the
+    // player is playing on its own (playback started from the YouTube controls)
+    window.selfUpdateHold = () => {
+      if (started) return true;
+      try {
+        const s = player && player.getPlayerState && player.getPlayerState();
+        return s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING;
+      } catch (e) { return false; }
+    };
 
     const currentTitle = document.getElementById('current-title');
     const setlistEl = document.getElementById('setlist');
