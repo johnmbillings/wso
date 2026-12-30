@@ -213,3 +213,11 @@ test('self-update is held while the drone plays', async ({ page }) => {
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.selfUpdateHold())).toBe(true);
 });
+
+test('self-update hold is safe before the YouTube player exists', async ({ page }) => {
+  for (const path of ['song.html?s=coleman-umoja', 'concert.html']) {
+    await page.goto(BASE + '/' + path);
+    await page.waitForFunction(() => typeof window.selfUpdateHold === 'function');
+    expect(await page.evaluate(() => window.selfUpdateHold())).toBe(false);
+  }
+});

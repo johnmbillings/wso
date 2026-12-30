@@ -29,7 +29,7 @@
 4. No other files need to change — both `index.html` and `song.html` read from `songs.json`
 
 ### Add a new page
-Include `<script src="self-update.js" defer></script>` in its `<head>`, and if it plays audio, set `window.selfUpdateHold = () => <playing flag>` so a self-reload waits until playback stops.
+Include `<script src="self-update.js" defer></script>` in its `<head>`, and if it plays audio, set `window.selfUpdateHold = () => <playing flag>` so a self-reload waits until playback stops. For a YouTube page, ask the player itself (`player.getPlayerState()`), not only the site's own buttons: playback started from the YouTube controls must hold too.
 
 ### Add a new concert
 1. Under `"concerts"` in `songs.json`:

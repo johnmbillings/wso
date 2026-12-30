@@ -85,8 +85,16 @@
       let playActive = false;
       let currentLoopIndex = null;
       let loops = [];
-      // self-update.js: do not reload the page mid-loop
-      window.selfUpdateHold = () => playActive;
+      // self-update.js: do not reload the page while anything is playing. playActive only
+      // tracks the "play piece" button, so also ask the player itself, which covers playback
+      // started from the YouTube controls, and loops, which do not set playActive.
+      window.selfUpdateHold = () => {
+        if (playActive || loopActive) return true;
+        try {
+          const s = player && player.getPlayerState && player.getPlayerState();
+          return s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING;
+        } catch (e) { return false; }
+      };
 
       const loopsContainer = document.getElementById('loops');
       const addLoopBtn = document.getElementById('add-loop');
