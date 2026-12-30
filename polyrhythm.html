@@ -112,6 +112,7 @@
       margin: 0.5rem 0 0;
     }
   </style>
+  <script src="self-update.js" defer></script>
 </head>
 <body>
   <a class="back" href="index.html">← back</a>
@@ -588,6 +589,8 @@
     buildDots('w-track4', W_POS4, 'l4', 'w4-');
 
     const w = { playing: false, bpm: 72, m4: false };
+    // self-update.js: do not reload the page while an exercise is running
+    window.selfUpdateHold = () => m.playing || u.playing || w.playing;
     let w_s4 = 0, w_sMel = 0, w_startTime = 0, w_beatQueue = [], w_animFrame = null, w_d4 = null;
 
     function playMelodyNote(freq, startTime, dur, dest) {

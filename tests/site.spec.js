@@ -194,3 +194,22 @@ test('polyrhythm exercises are mutually exclusive', async ({ page }) => {
   const uText = await page.textContent('#u-start-btn');
   expect(uText).toBe('stop');
 });
+
+// === Self-update ===
+for (const path of ['index.html', 'song.html?s=coleman-umoja', 'concert.html', 'polyrhythm.html', 'drone.html', 'background.html']) {
+  test('self-update is loaded on ' + path, async ({ page }) => {
+    await page.goto(BASE + '/' + path);
+    await page.waitForFunction(() => window.SelfUpdate && typeof window.SelfUpdate.check === 'function');
+    const files = await page.evaluate(() => window.SelfUpdate.files());
+    expect(files.some(f => f.endsWith('/self-update.js'))).toBe(true);
+  });
+}
+
+test('self-update is held while the drone plays', async ({ page }) => {
+  await page.goto(BASE + '/drone.html');
+  await page.waitForFunction(() => typeof window.selfUpdateHold === 'function');
+  expect(await page.evaluate(() => window.selfUpdateHold())).toBe(false);
+  await page.click('#play-btn');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.selfUpdateHold())).toBe(true);
+});

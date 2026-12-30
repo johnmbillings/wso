@@ -39,6 +39,7 @@
       text-align: left;
     }
   </style>
+  <script src="self-update.js" defer></script>
 </head>
 <body>
   <a class="back" href="index.html">← back</a>
@@ -84,6 +85,8 @@
       let playActive = false;
       let currentLoopIndex = null;
       let loops = [];
+      // self-update.js: do not reload the page mid-loop
+      window.selfUpdateHold = () => playActive;
 
       const loopsContainer = document.getElementById('loops');
       const addLoopBtn = document.getElementById('add-loop');
@@ -225,7 +228,7 @@
       });
 
       // Load song data and initialize
-      fetch('songs.json')
+      fetch('songs.json', { cache: 'no-cache' })
         .then(r => {
           if (!r.ok) throw new Error(r.status);
           return r.json();

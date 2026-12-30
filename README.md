@@ -25,7 +25,12 @@ python3 -m http.server 8000
 No build step, no dependencies, no package manager. Edit, refresh, done.
 
 ## How it deploys
-Push to `main` → GitHub Pages rebuilds automatically → live at `wso.learndoteach.org` within ~30 seconds.
+Push to `main` → the `deploy-pages` workflow uploads the repo root to GitHub Pages → live at `wso.learndoteach.org` within about a minute.
+
+For that workflow to be the active deploy path, the repo's Pages **source** must be set to **GitHub Actions** (Settings → Pages → Build and deployment → Source). While it is still "Deploy from a branch", GitHub runs its own build and the workflow errors at its deploy step. A stuck deploy can be re-run from the **Actions** tab.
+
+## Self-update (no more stale pages)
+GitHub Pages lets browsers cache a page for ten minutes, and phones often keep it longer. Every page includes `<script src="self-update.js" defer></script>` (borrowed from john.learndoteach.org), which checks the page and its scripts and stylesheets a few seconds after load, every three minutes, and when the tab comes back, and reloads once when the server copy has changed. The deploy also stamps each page's `<head>` with the commit (`<meta name="site-build">`) and writes the same stamp to `version.txt`, so a page served from a browser cache after a deploy reloads at its first check. Pages that play audio set `window.selfUpdateHold` so the reload waits until playback stops. `songs.json` is fetched with `cache: 'no-cache'`, so it is revalidated on every load. New pages must include the script; the stamp is added at deploy, not in the source.
 
 ## Common tasks
 - **Update a loop timestamp** → Edit `songs.json`, commit, push
@@ -42,6 +47,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 | `concert.html` | Virtual concert (plays all pieces on loop) |
 | `polyrhythm.html` | 3-against-4 polyrhythm practice tool |
 | `songs.json` | All song data, concert metadata, loop times |
+| `self-update.js` | Reloads a page once when a newer deploy is live (see below) |
+| `.github/workflows/deploy-pages.yml` | Pages deploy; stamps each page with its commit |
 | `feather.svg` | Decorative feather icon used across pages |
 | `CNAME` | GitHub Pages custom domain config |
 

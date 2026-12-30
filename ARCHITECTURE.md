@@ -66,6 +66,7 @@ See [polyrhythm.md](polyrhythm.md) for detailed audio engine notes.
 | `song.css` | `song.html`, `polyrhythm.html`, `concert.html` (shared base styles) |
 | `index.css` | `index.html` only |
 | `feather.svg` | All pages (decorative icon) |
+| `self-update.js` | All pages (reload once after a deploy) |
 | Cormorant Garamond (Google Fonts) | All pages |
 | `songs.json` | `index.html`, `song.html`, `concert.html` |
 
@@ -76,8 +77,8 @@ See [polyrhythm.md](polyrhythm.md) for detailed audio engine notes.
 
 ## Deployment
 - `main` branch → GitHub Pages → `wso.learndoteach.org` (CNAME config in `/CNAME`)
-- Push triggers a rebuild; typically live within ~30 seconds
-- No cache-busting on assets — mobile browsers may serve stale CSS/JS for a while after a deploy
+- Push runs `.github/workflows/deploy-pages.yml`, which stamps every page's `<head>` with the commit (`<meta name="site-build">`), writes `version.txt`, and deploys; typically live within about a minute
+- `self-update.js` (on every page) compares that stamp with `version.txt` and watches etags of the page's scripts and stylesheets, reloading once when a newer deploy is live; `songs.json` is fetched with `cache: 'no-cache'`
 
 ## Directory layout
 ```
