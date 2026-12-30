@@ -1,9 +1,52 @@
 {
   "concerts": {
-    "fall-2026": { "name": "fall 2026", "date": "date tbd" },
+    "america-singing": { "name": "america singing", "date": "january 24, 2027" },
+    "fall-2026": { "name": "the american spirit", "date": "october 11, 2026", "archived": true },
     "transformations": { "name": "transformations", "date": "may 8, 2026", "archived": true }
   },
   "songs": {
+    "hailstork-fanfare-amazing-grace": {
+      "title": "hailstork — fanfare on amazing grace",
+      "videoId": "Wqh0iVDnkq8",
+      "concert": "america-singing",
+      "order": 1,
+      "loops": []
+    },
+    "bartok-concerto-for-orchestra-ii": {
+      "title": "bartók — concerto for orchestra, ii. game of pairs",
+      "videoId": "2DUJ2-WJP9U",
+      "concert": "america-singing",
+      "order": 2,
+      "loops": []
+    },
+    "larsen-deep-summer-music": {
+      "title": "libby larsen — deep summer music",
+      "videoId": "rSZN8mkcAh0",
+      "concert": "america-singing",
+      "order": 3,
+      "loops": []
+    },
+    "barber-adagio-for-strings": {
+      "title": "barber — adagio for strings",
+      "videoId": "WAoLJ8GbA4Y",
+      "concert": "america-singing",
+      "order": 4,
+      "loops": []
+    },
+    "marquez-danzon-2": {
+      "title": "márquez — danzón no. 2",
+      "videoId": "_1ynC1RB3kY",
+      "concert": "america-singing",
+      "order": 5,
+      "loops": []
+    },
+    "anderson-belle-of-the-ball": {
+      "title": "leroy anderson — belle of the ball",
+      "videoId": "_FRIz_YiNMY",
+      "concert": "america-singing",
+      "order": 6,
+      "loops": []
+    },
     "copland-fanfare": {
       "title": "copland — fanfare for the common man",
       "videoId": "9dljTJ9qJ4U",
