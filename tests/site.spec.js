@@ -15,9 +15,9 @@ test('index page song order matches program', async ({ page }) => {
   await page.goto(BASE + '/index.html');
   await page.waitForSelector('.concert');
   const titles = await page.$$eval('main a', links => links.map(a => a.textContent.trim()));
-  expect(titles[0]).toContain('fanfare');
-  expect(titles[1]).toContain('violin concerto');
-  expect(titles[2]).toContain('firebird');
+  expect(titles[0]).toContain('amazing grace');
+  expect(titles[1]).toContain('concerto for orchestra');
+  expect(titles[5]).toContain('belle of the ball');
 });
 
 test('index page lists archived concerts last, under a past label', async ({ page }) => {
@@ -95,11 +95,11 @@ test('concert page plays only the current concert', async ({ page }) => {
   await page.goto(BASE + '/concert.html');
   await page.waitForSelector('#setlist li');
   const items = await page.$$eval('#setlist li', els => els.map(el => el.textContent.trim()));
-  expect(items.length).toBe(3);
-  expect(items[0]).toContain('fanfare');
-  expect(items[2]).toContain('firebird');
+  expect(items.length).toBe(6);
+  expect(items[0]).toContain('amazing grace');
+  expect(items[5]).toContain('belle of the ball');
   const subtitle = await page.textContent('#concert-subtitle');
-  expect(subtitle).toContain('fall 2026');
+  expect(subtitle).toContain('america singing');
 });
 
 test('concert page start button exists and is clickable', async ({ page }) => {
